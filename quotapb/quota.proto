@@ -63,4 +63,10 @@ message QuotaSnapshot {
   // Non-fatal issues the host may want to surface (e.g. "endpoint shape
   // drifted, showing last-known values").
   repeated string warnings = 5;
+  // The plan's product name as the provider shows it to the account owner,
+  // e.g. "Ultra", when the provider reports one ("" otherwise). It is for
+  // display only: plan_kind stays the identifier logic branches on (a Claude
+  // "Ultra" plan is plan_kind "max"; the name is the profile's
+  // plan_display_name).
+  string plan_display_name = 6;
 }
