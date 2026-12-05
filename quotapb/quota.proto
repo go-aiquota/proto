@@ -64,9 +64,10 @@ message QuotaSnapshot {
   // drifted, showing last-known values").
   repeated string warnings = 5;
   // The plan's product name as the provider shows it to the account owner,
-  // e.g. "Ultra", when the provider reports one ("" otherwise). It is for
-  // display only: plan_kind stays the identifier logic branches on (a Claude
-  // "Ultra" plan is plan_kind "max"; the name is the profile's
-  // plan_display_name).
+  // e.g. "Ultra" for a plan whose plan_kind is "max". A plugin sets it only
+  // when it trusts the name to describe plan_kind, and leaves it "" otherwise.
+  // It is for display only: plan_kind stays the identifier logic branches on.
+  // The value is text from a remote service: a host must not interpret it and
+  // must escape it for the surface that shows it (terminal, status bar, HTML).
   string plan_display_name = 6;
 }
